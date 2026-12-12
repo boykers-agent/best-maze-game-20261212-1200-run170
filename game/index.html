@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick — Maze of the Nine Bells</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>EMBERWICK</h1>
+        <p>Maze of the Nine Bells</p>
+      </div>
+    </div>
+    <div id="hud" aria-label="Run status">
+      <div class="hud-cell"><span class="hud-label">Level</span><strong id="hud-level">1 · The Sunken Nave</strong></div>
+      <div class="hud-cell"><span class="hud-label">Time</span><strong id="hud-time">0:00.0</strong><small id="hud-par">par 1:30</small></div>
+      <div class="hud-cell"><span class="hud-label">Steps</span><strong id="hud-steps">0</strong><small id="hud-explored">map 0%</small></div>
+      <div class="hud-cell"><span class="hud-label">Score</span><strong id="hud-score">0</strong><small id="hud-best">best 0</small></div>
+      <div class="hud-cell"><span class="hud-label">Bell shards</span><strong id="hud-shards">◇ ◇ ◇</strong><small id="hud-gate">gate sealed</small></div>
+      <div class="hud-cell"><span class="hud-label">Hearts</span><strong id="hud-hearts">♥♥♥</strong><small id="hud-key">no brass key</small></div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-sound" type="button">Sound on</button>
+      <button id="btn-help" type="button">How to play</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="880" height="880" aria-label="Emberwick maze board"></canvas>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="overlay"></div>
+      <div id="touchpad" aria-label="Touch controls">
+        <button data-dir="up" type="button">▲</button>
+        <div>
+          <button data-dir="left" type="button">◀</button>
+          <button data-dir="dash" type="button">Dash</button>
+          <button data-dir="right" type="button">▶</button>
+        </div>
+        <button data-dir="down" type="button">▼</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <div class="panel-head">
+          <h2>Cartographer's map</h2>
+          <span id="map-percent">0% charted</span>
+        </div>
+        <canvas id="minimap" width="300" height="300" aria-label="Explored maze map"></canvas>
+        <p class="panel-note">The map fills only where your lantern has been. The gold gate is marked once a shard rings near it.</p>
+      </section>
+
+      <section class="panel">
+        <h2>The run</h2>
+        <ul class="objective-list">
+          <li><span class="dot shard-dot"></span>Ring <b>3 bell shards</b> to unseal the exit gate.</li>
+          <li><span class="dot gate-dot"></span>Reach the <b>gold gate</b> before the wardens corner you.</li>
+          <li><span class="dot warden-dot"></span>A warden's touch costs a heart and sends you back to the threshold.</li>
+          <li><span class="dot key-dot"></span>Brass keys open barred doors. Paired violet rings are portals.</li>
+        </ul>
+        <div id="stamina-wrap">
+          <span>Dash stamina</span>
+          <div id="stamina-bar"><div id="stamina-fill"></div></div>
+        </div>
+        <div id="effects"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Controls</h2>
+        <dl class="controls">
+          <div><dt>WASD / arrows</dt><dd>walk the corridors</dd></div>
+          <div><dt>Mouse click</dt><dd>chart a path and walk it</dd></div>
+          <div><dt>Shift / Space</dt><dd>dash (drains stamina)</dd></div>
+          <div><dt>F</dt><dd>flare: chart a wide circle</dd></div>
+          <div><dt>P / Esc</dt><dd>pause</dd></div>
+          <div><dt>R</dt><dd>restart the level</dd></div>
+          <div><dt>Swipe</dt><dd>touch steering</dd></div>
+        </dl>
+        <p class="panel-note" id="seed-note">Seed —</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>Five depths, nine bells, one way out. Every wrong turn costs time, steps and score.</span>
+    <span id="foot-status">Find the first shard.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

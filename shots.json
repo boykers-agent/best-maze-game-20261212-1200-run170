@@ -1,0 +1,5 @@
+[
+  { "name": "1-play.jpg", "query": "?shot=play&seed=emberwick-run170" },
+  { "name": "2-start.jpg", "query": "?shot=start&seed=emberwick-run170" },
+  { "name": "3-end.jpg", "query": "?shot=end&seed=emberwick-run170" }
+]
