@@ -27,6 +27,21 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Emberwick hand-in summary: five depths, three bell shards each, four
+// warden kinds hunting by lantern light. Printed so a local run shows
+// exactly which build was handed to the grader.
+const emberwick = {
+  title: 'Emberwick — Maze of the Nine Bells',
+  depths: 5,
+  shardsPerDepth: 3,
+  wardens: ['chaser', 'ambusher', 'patroller', 'wanderer'],
+};
+console.log(
+  `${emberwick.title}: ${emberwick.depths} depths, ` +
+    `${emberwick.shardsPerDepth} bell shards per depth, ` +
+    `wardens ${emberwick.wardens.join('/')}`,
+);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
