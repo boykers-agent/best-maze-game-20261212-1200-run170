@@ -1,4 +1,8 @@
-// Emberwick — Maze of the Nine Bells (Node 22, standard library only).
+// Emberwick — Maze of the Nine Bells. Entry point, Node 22, stdlib only.
+// Rebuilt fresh for run 170 after the first maze entry ranked near the
+// bottom: this version leans on hunted exploration — ring three bell
+// shards per depth while four different wardens close in, and chart the
+// maze only where your lantern light has actually reached.
 // The game itself is this directory's game/ folder: plain static files a desktop
 // browser loads offline (game/index.html plus its ES modules, no library, no
 // network request). Five procedurally carved depths, three bell shards to ring
